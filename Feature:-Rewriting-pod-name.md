@@ -14,17 +14,18 @@ container_memory_usage_bytes{job="kubelet",namespace="monitoring",node="cluster-
 container_memory_usage_bytes{job="kubelet",namespace="monitoring",node="cluster-node2",pod_name="cloudwatch-exporter-945b6685d-hxfcz"}
 ```
 
-TODO: explain why this is bad
-Changing pod name label, will cause new metric creating in Anodot system.
+Random names are problematic as we sometimes required to maintain the history of a given ReplicaSets behaviour e.g. for detecting anomalies over time. Frequent changes may also cause metrics churn logic to be ineffective and may create too many temporary redundant metric instances.
+In most cases, the random name is needed for the Pod's lifetime only for troubleshooting. On all other cases, it is only required that Pod will have a unique global name no matter what it is. 
+  
 
 
 *Solution*
 
 Each pods in deployment/replicaset/daemonset is assigned with unique label `anodot.com/podName=${deployment-name}-${ordinal}`, where ordinal is incrementally assigned to each pod.
-When metrics arrives to anodot-prometheus-remote write, original `pod` and `pod_name` is replaced with `anodot.com/podName` value.
+When metrics arrives to anodot-prometheus-remote-write, original `pod` and `pod_name` is replaced with `anodot.com/podName` value.
 
 anodot-prometheus-remote-write application, keeps track of all pods information (mapping between original pod name and pod name under `anodot.com/podName` label)
-If there are no mapping information for given pod, **such metrics will not be sent** to Anodot system to prevent from creating unnecessary metrics.
+If there are no mapping information for given pod, **such metrics will not be sent** to Anodot.
 
 Lets take a look at next example on how re-writing is done:
 
@@ -50,9 +51,6 @@ container_memory_usage_bytes{container_name="elastic-seporter",job="kubelet",nam
 ```
 4. After anodot-prometheus-remote-write process this metrics, `pod_name` value will be changed to `cloudwatch-exporter-0` before sending metrics to Anodot system.
 
-
-**Important notes**
- - Pods cache is updated each 60s so there is a chance that some metrics will be dropped. (`anodot_parser_kubernetes_relabling_metrics_dropped` represent total number of dropped metrics)
 
 **Enabling feature**
 1. Install anodot-pod-relabel helm chart by following steps here https://github.com/anodot/helm-charts/tree/master/charts/anodot-pod-relabel
