@@ -1,4 +1,4 @@
-In order to send metrics to Anodot system, remote-rite should be configured for Prometheus server
+In order to send metrics to Anodot system, remote-write should be configured for Prometheus server
 
 **Standalone prometheus server**
 
