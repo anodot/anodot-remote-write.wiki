@@ -1,0 +1,4 @@
+- limitations (., " ",= symbols)
+- max 20 props
+- props length
+- 
