@@ -1,0 +1,1 @@
+Describe how to set metric tags from prometheus relabel config
