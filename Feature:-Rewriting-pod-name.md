@@ -15,7 +15,7 @@ container_memory_usage_bytes{job="kubelet",namespace="monitoring",node="cluster-
 ```
 
 Random names are problematic as we sometimes required to maintain the history of a given ReplicaSets behaviour e.g. for detecting anomalies over time. Frequent changes may also cause metrics churn logic to be ineffective and may create too many temporary redundant metric instances.
-In most cases, the random name is needed for the Pod's lifetime only for troubleshooting. On all other cases, it is only required that Pod will have a unique global name no matter what it is. 
+In most cases, the random name is needed for the Pod's lifetime only for troubleshooting purposes. On all other cases, it is only required that Pod will have a unique global name no matter what it is. 
   
 
 
