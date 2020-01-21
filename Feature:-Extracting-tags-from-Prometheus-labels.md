@@ -1,4 +1,4 @@
-This sections described how to add dynamic tags to Anodot metrics.
+This section described how to add dynamic tags to Anodot metrics.
 
 Static tags could be added by using `ANODOT_TAGS` environment variable. Such tags are applied to all metrics which are processed by anodot-remote-write.
 
@@ -18,5 +18,5 @@ Assuming, we are using next relabel configuration:
 Tag `job_name=tag-${job}` will be added to all metrics before sending to Anodot.
 
 Some more examples on how Prometheus labels could be converted to Anodot Metric tags
- - **anodot_tag_**job_name `->` ~~anodot_tag_~~job_name
- - **anodot_tag_**instance_name `->` ~~anodot_tag_~~instance_name
+ - anodot_tag_job_name `->` job_name
+ - anodot_tag_instance_name `->` instance_name
