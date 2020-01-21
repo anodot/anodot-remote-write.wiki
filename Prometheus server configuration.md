@@ -1,3 +1,7 @@
+In order to send metrics to Anodot system, remote-rite should be configured for Prometheus server
+
+**Standalone prometheus server**
+
 In Prometheus configuration file (default `prometheus.yml`), add `remote_write` [configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_write)
  ```yaml
  global:
@@ -10,6 +14,8 @@ In Prometheus configuration file (default `prometheus.yml`), add `remote_write` 
           regex: '(nginx_ingress_controller_requests|nginx_ingress_controller_ingress_upstream_latency_seconds)'
           action: drop
 ```
+
+**Prometheus Operator**
 
 [Prometheus operator](https://github.com/coreos/prometheus-operator) configuration example (some fields omitted for clarity):
 ```yaml
