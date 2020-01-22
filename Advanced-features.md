@@ -41,8 +41,8 @@ elastic-exporter-6c476798f7-6xgls         1/1     Running   0  14d
 
 Prometheus metrics for such pod will look like this:
 ```bash
-container_memory_usage_bytes{job="kubelet",namespace="monitoring",node="cluster-node1",pod_name="elastic-exporter-6c476798f7-6xgls"}
-container_memory_usage_bytes{job="kubelet",namespace="monitoring",node="cluster-node2",pod_name="cloudwatch-exporter-945b6685d-hxfcz"}
+container_memory_usage_bytes{pod_name="elastic-exporter-6c476798f7-6xgls",job="kubelet",namespace="monitoring",node="cluster-node1"}
+container_memory_usage_bytes{pod_name="cloudwatch-exporter-945b6685d-hxfcz",job="kubelet",namespace="monitoring",node="cluster-node2",}
 ```
 
 Random names are problematic as we sometimes required to maintain the history of a given ReplicaSets behaviour e.g. for detecting anomalies over time. Frequent changes may also cause metrics churn logic to be ineffective and may create too many temporary redundant metric instances.
