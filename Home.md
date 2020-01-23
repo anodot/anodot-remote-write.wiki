@@ -1,1 +1,1 @@
-Welcome to the anodot-remote-write wiki!
+Anodot Remote Write allows seamless Anodot -> Prometheus integration for collecting, manipulating and detecting issues on big clusters. It includes both Helm out-of-box deployments and Makefile for building from source. Advance features are implemented to effectively monitor and detect issues on K8s clusters. 
