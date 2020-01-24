@@ -22,7 +22,8 @@ Such metric will be converted to Anodot 2.0 metric :
 {
   "properties": {
     "code": "200",
-    "method": "post"
+    "method": "post",
+    "what": "http_requests_total"
   },
   "timestamp": 1395066363,
   "value": 1027,
