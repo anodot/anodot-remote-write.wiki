@@ -9,7 +9,7 @@
 Static tags could be added by using `ANODOT_TAGS` environment variable. Such tags are applied to all metrics which are processed by anodot-remote-write.
 
 Prometheus labels which are has prefix `anodot_tag_` will be automatically converted to Anodot Metric Tags and not included as dimension. 
-More information on how does transformation form Prometheus to Anodot metrics could be found here(TODO link)
+More information on how does transformation form Prometheus to Anodot metrics could be found [here](#https://github.com/anodot/anodot-remote-write/wiki/Metrics-Processing)
 
 Assuming, we are using next  relabel configuration on Prometheus server:
 
