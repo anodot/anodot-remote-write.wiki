@@ -2,7 +2,7 @@
    * [Modifying Pod names](#modifying-pod-names)
       * [Problem](#problem)
       * [Solution](#solution)
-      * [Enabling feature](#enabling-feature)
+      * [Enabling this feature](#enabling-this-feature)
 
 # Adding dynamic tags to Anodot metrics.
 
