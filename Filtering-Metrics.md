@@ -1,4 +1,5 @@
-By applying such configuration, all metrics will be sent Anodot system.
+Without applying a filtering configuration, all metrics will be sent to the Anodot platform:
+
  ```yaml
 global:
   scrape_interval: 60s
@@ -6,9 +7,9 @@ remote_write:
   - url: "http://anodot-prometheus-remote-write:1234/receive"
 ```
 
-To reduce metrics number, [write_relabel_configs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config), should be applied.
+To reduce the number of metrics, [write_relabel_configs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config), should be applied.
 
-Such configuration, will send to Anodot only metrics with label `{job="envoy-stats"}`
+The following configuration, will send to Anodot only those metrics with the `{job="envoy-stats"}` label:
  ```yaml
 global:
   scrape_interval: 60s
@@ -20,7 +21,7 @@ remote_write:
         action: keep
 ```
 
-Such configuration, will send to Anodot only metrics with name `container_tasks_state` or `container_memory_failures_total`
+The following configuration, will send to Anodot only those metrics with the name `container_tasks_state` or `container_memory_failures_total`:
  ```yaml
 global:
   scrape_interval: 60s
