@@ -4,6 +4,20 @@
       * [Solution](#solution)
       * [Enabling this feature](#enabling-this-feature)
 
+
+# Rate limiting
+**NOTES:**
+Feature available since (2.3.1).
+
+By setting up `ANODOT_MAX_ALLOWED_EPS` environment variable (default is no limit), we can limit ESP(events per second) of Anodot remote write application, do to not breach EPS limit configured for account.
+Anodot remote write application, will throttle outgoing requests do not exceed `ANODOT_MAX_ALLOWED_EPS` value.
+
+Example:
+```bash
+    environment:
+      ANODOT_MAX_ALLOWED_EPS: 5000
+```
+
 # Adding dynamic tags to Anodot metrics.
 
 Static tags can be added by using the `ANODOT_TAGS` environment variable. Such tags are applied to all metrics which are processed by anodot-remote-write.
